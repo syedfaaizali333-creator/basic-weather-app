@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Weather App</h1>
+    <p class="subtitle">Check the weather in your city</p>
+    <form id="searchForm" class="search-form">
+      <input id="cityInput" type="text" placeholder="Enter city name" aria-label="City name">
+      <button id="searchButton" type="submit">
+        <span id="searchButtonText">Search</span>
+        <span id="searchSpinner" hidden>...</span>
+      </button>
+    </form>
+    <div class="quick-cities">
+      <button type="button" class="city-chip" data-city="Karachi">Karachi</button>
+      <button type="button" class="city-chip" data-city="Lahore">Lahore</button>
+      <button type="button" class="city-chip" data-city="Islamabad">Islamabad</button>
+    </div>
+    <p id="statusMessage" class="status" role="status" aria-live="polite" hidden></p>
+    <section id="emptyState" class="empty">
+      <p>🌤️</p><h2>Search a city to see its weather</h2>
+    </section>
+    <section id="weatherPanel" hidden>
+      <div class="weather-card">
+        <p id="localTime" class="muted"></p>
+        <h2 id="current-heading">City</h2>
+        <p id="countryName" class="muted"></p>
+        <div class="main-weather">
+          <span id="weatherIcon" role="img" aria-label="Weather">☀️</span>
+          <strong id="temperature">--°</strong>
+        </div>
+        <p id="weatherDescription"></p>
+        <p class="muted">Feels like <strong id="feelsLike">—</strong></p>
+      </div>
+      <h2 class="section-heading">Weather Details</h2>
+      <div class="details">
+        <p>Humidity <strong id="humidity">—</strong></p>
+        <p>Wind <strong id="windSpeed">—</strong></p>
+        <p>Precipitation <strong id="precipitation">—</strong></p>
+      </div>
+      <p id="conditionSummary" class="summary"></p>
+      <h2 class="section-heading">5-Day Forecast</h2>
+      <div id="forecastList" class="forecast-list"></div>
+    </section>
+    <footer>Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></footer>
+  </main>
+</body>
+</html>
